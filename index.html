@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">Pomodoro Timer</header>
+
+      <main class="card">
+        <div class="phase" id="phaseLabel">Work</div>
+        <div class="timer-ring" id="timerRing">
+          <div class="time" id="timeDisplay">25:00</div>
+        </div>
+        <div class="progress">
+          <div class="dots" id="sessionDots"></div>
+          <div class="counter" id="sessionCounter">1 / 4</div>
+        </div>
+        <div class="controls">
+          <button class="primary" id="startBtn">Start</button>
+          <button class="secondary" id="pauseBtn" disabled>Pause</button>
+          <button class="ghost" id="resetBtn">Reset</button>
+        </div>
+        <div class="notice hidden" id="notificationStatus"></div>
+      </main>
+
+      <section class="panel settings">
+        <div class="panel-header">
+          <h2>Settings</h2>
+        </div>
+        <div class="settings-grid">
+          <label class="setting">
+            <span>Work duration (minutes)</span>
+            <input id="workInput" type="number" min="1" value="25" />
+          </label>
+          <label class="setting">
+            <span>Short break (minutes)</span>
+            <input id="shortBreakInput" type="number" min="1" value="5" />
+          </label>
+          <label class="setting">
+            <span>Long break (minutes)</span>
+            <input id="longBreakInput" type="number" min="1" value="15" />
+          </label>
+          <label class="setting">
+            <span>Sessions before long break</span>
+            <input id="sessionsInput" type="number" min="1" value="4" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel tasks">
+        <div class="panel-header">
+          <h2>Tasks</h2>
+        </div>
+        <form class="task-form" id="taskForm">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a task"
+            autocomplete="off"
+            maxlength="120"
+            required
+          />
+          <button class="primary" type="submit">Add</button>
+        </form>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
